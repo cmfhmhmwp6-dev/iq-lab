@@ -1,129 +1,693 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1422">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#07111f">
 <title>IQ LAB — Cognitive Assessment</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#08111e;--panel:#101d2d;--panel2:#142438;--line:#24364b;--text:#edf4fb;--muted:#93a8bd;--cyan:#62d4e7;--blue:#729dff;--green:#69d7ad;--red:#ff8c91}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19344d 0%,#08111e 55%);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button{font:inherit}.wrap{max-width:560px;margin:0 auto;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 34px}.brand{display:flex;gap:11px;align-items:center}.logo{width:38px;height:38px;border:1px solid #3c6179;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:800;letter-spacing:-1px;background:linear-gradient(145deg,#17344a,#0e1b2b)}.brand b{letter-spacing:2px;font-size:13px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.6px;margin-top:3px}.status{font-size:10px;color:var(--green);border:1px solid #285d56;padding:7px 9px;border-radius:20px;letter-spacing:1px}
-.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2.2px;font-weight:700;margin-bottom:12px}.hero h1{font-size:clamp(32px,8vw,46px);line-height:1.04;letter-spacing:-1.6px;margin:0 0 14px}.hero h1 span{color:var(--cyan)}.lead{color:#afc0d0;font-size:15px;line-height:1.6;margin:0 0 25px}
-.card{background:linear-gradient(145deg,rgba(20,36,56,.96),rgba(13,25,40,.96));border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 18px 50px #0002}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 8px;background:#0b1827;border:1px solid #20344a;border-radius:13px;text-align:center}.stat strong{font-size:20px;display:block}.stat span{font-size:10px;color:var(--muted);display:block;margin-top:4px}
-.section-title{font-size:12px;color:#c5d5e4;font-weight:700;letter-spacing:.5px;margin:0 0 13px}.features{display:grid;gap:12px}.feature{display:flex;gap:11px;align-items:flex-start;color:#bdcbd8;font-size:13px;line-height:1.45}.dot{width:25px;height:25px;flex:none;border-radius:8px;background:#18364a;color:var(--cyan);display:grid;place-items:center;font-size:12px}
-.notice{font-size:11px;color:#91a5b8;line-height:1.55;border-left:2px solid #527c9b;padding-left:12px;margin:17px 0 20px}
-.primary{width:100%;border:0;border-radius:13px;padding:16px 18px;background:linear-gradient(100deg,#59cbdc,#72a9ff);color:#071321;font-weight:800;letter-spacing:.2px;box-shadow:0 8px 26px #4ba9d533;cursor:pointer}.primary:disabled{opacity:.4}.secondary{width:100%;border:1px solid #30465d;background:#13243a;color:#dbe8f3;padding:14px;border-radius:12px;margin-top:10px;cursor:pointer}
-.field{display:block;margin:18px 0 8px;color:#b8c9d8;font-size:12px}.age{width:100%;padding:14px;border:1px solid #334b62;background:#0a1726;color:white;border-radius:12px;font-size:16px;outline:none}
-.hidden{display:none!important}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:8px 0 10px}.progress{height:5px;border-radius:10px;background:#203247;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .25s}
-.q-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin:22px 0 12px}.pill{padding:6px 9px;border:1px solid #2d4960;border-radius:20px;color:var(--cyan);font-size:10px}.question{font-size:22px;line-height:1.35;letter-spacing:-.4px;margin:12px 0 22px}.answers{display:grid;gap:10px}.answer{border:1px solid #2a4057;background:#0d1b2b;color:#e3edf6;padding:15px;border-radius:12px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:54px}.answer .letter{width:25px;height:25px;display:grid;place-items:center;border:1px solid #40566d;border-radius:8px;color:#9eb4c9;font-size:11px;flex:none}.answer.selected{border-color:var(--cyan);background:#143246}.answer.selected .letter{background:#5bc6d8;color:#061421;border-color:#5bc6d8}
-.timer{font-variant-numeric:tabular-nums;color:#d9e7f2}.timer.warn{color:var(--red)}.foot{color:#738ba2;font-size:10px;line-height:1.5;text-align:center;margin-top:24px}
-.result-score{font-size:48px;font-weight:800;letter-spacing:-2px;color:var(--cyan)}.result-sub{font-size:12px;color:var(--muted)}.result-line{height:1px;background:var(--line);margin:18px 0}
-@media(min-width:520px){.wrap{padding-top:32px}.card{padding:22px}}
+:root {
+  --bg:#07111f;
+  --panel:#102238;
+  --line:#24415a;
+  --cyan:#62e5ee;
+  --blue:#8ba9ff;
+  --text:#f0f7ff;
+  --muted:#91a5ba;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#193957,#07111f 65%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+}
+.wrap {max-width:760px;margin:auto;padding:22px 16px 40px}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+.brand {font-weight:900;letter-spacing:3px}
+.brand span {color:var(--cyan)}
+.tag {
+  color:var(--cyan);
+  border:1px solid #28566a;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.panel {
+  background:linear-gradient(145deg,#122941,#0a1a2b);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:23px;
+  box-shadow:0 20px 60px #0005;
+}
+.eyebrow {
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+h1 {font-size:clamp(30px,8vw,43px);line-height:1.08;margin:13px 0}
+h2 {font-size:24px}
+p {color:var(--muted);line-height:1.6}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:22px 0;
+}
+.metric {
+  background:#091a2b;
+  border:1px solid #203b53;
+  border-radius:14px;
+  padding:14px;
+}
+.metric b {display:block;font-size:20px}
+.metric small {color:var(--muted)}
+button {font:inherit;cursor:pointer}
+button:disabled {opacity:.4;cursor:not-allowed}
+.primary {
+  width:100%;
+  border:0;
+  border-radius:14px;
+  padding:16px;
+  color:#071321;
+  font-weight:850;
+  background:linear-gradient(100deg,#54dce8,#8daeff);
+}
+.secondary {
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  background:#132b43;
+  color:white;
+}
+input[type=number] {
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#091a2b;
+  color:white;
+  font:inherit;
+}
+.consent {
+  display:flex;
+  gap:10px;
+  color:var(--muted);
+  font-size:12px;
+  margin:17px 0;
+}
+.note {font-size:12px;color:#8298ad;margin-top:14px}
+.hidden {display:none!important}
+.progressrow {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:9px;
+}
+.track {
+  height:6px;
+  background:#20364b;
+  border-radius:8px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+.fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));
+}
+.qmeta {display:flex;align-items:center;gap:8px}
+.pill {
+  background:#17334a;
+  color:var(--cyan);
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+}
+.timer {margin-left:auto;color:#ffd27a;font-weight:800}
+.question {
+  font-size:22px;
+  font-weight:750;
+  line-height:1.35;
+  white-space:pre-line;
+  margin:20px 0;
+}
+.answers {display:grid;gap:10px}
+.answer {
+  width:100%;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  min-height:54px;
+  border:1px solid #29445c;
+  border-radius:13px;
+  background:#0a1a2b;
+  color:white;
+}
+.answer.selected {
+  border-color:var(--cyan);
+  background:#123044;
+}
+.letter {
+  width:28px;height:28px;
+  display:grid;place-items:center;
+  border-radius:8px;
+  background:#1b344a;
+  color:var(--cyan);
+  font-weight:800;
+  flex:none;
+}
+.answer.selected .letter {
+  background:var(--cyan);
+  color:#061321;
+}
+.actions {display:flex;gap:10px;margin-top:20px}
+.actions button {flex:1}
+.resultnum {
+  font-size:58px;
+  color:var(--cyan);
+  font-weight:900;
+  margin:12px 0;
+}
+.domain-result {margin:16px 0}
+.domain-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  margin-bottom:7px;
+}
+.domain-heading span:last-child {color:var(--cyan)}
+.domain-track {
+  height:7px;
+  background:#20364b;
+  border-radius:8px;
+  overflow:hidden;
+}
+.domain-fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));
+}
+.profile {
+  background:#091a2b;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  margin:18px 0;
+  line-height:1.6;
+}
+.disclaimer {
+  color:#8da2b6;
+  font-size:12px;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  margin-top:18px;
+}
+.footer {
+  text-align:center;
+  color:#71869b;
+  font-size:11px;
+  margin-top:22px;
+}
+@media(min-width:600px) {
+  .grid {grid-template-columns:repeat(4,1fr)}
+  .panel {padding:32px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">IQ</div><div><b>IQ LAB</b><small>COGNITIVE ASSESSMENT</small></div></div>
-    <div class="status">● ПРОТОТИП</div>
-  </header>
+<header>
+  <div class="brand">IQ <span>LAB</span></div>
+  <div class="tag">COGNITIVE ASSESSMENT</div>
+</header>
 
-  <main id="intro">
-    <div class="hero">
-      <div class="eyebrow">ОЦЕНКА КОГНИТИВНЫХ СПОСОБНОСТЕЙ</div>
-      <h1>Измеряйте ход<br>своего <span>мышления.</span></h1>
-      <p class="lead">Серия заданий на закономерности, логику и работу с числами. Спокойная обстановка, ограниченное время и понятный отчёт.</p>
-    </div>
-    <div class="card">
-      <div class="stats">
-        <div class="stat"><strong>12</strong><span>минут</span></div>
-        <div class="stat"><strong>18+</strong><span>возраст</span></div>
-        <div class="stat"><strong>12</strong><span>заданий</span></div>
-      </div>
-      <div style="height:20px"></div>
-      <p class="section-title">ЧТО БУДЕТ ВНУТРИ</p>
-      <div class="features">
-        <div class="feature"><span class="dot">01</span><span>Поиск закономерностей и абстрактное мышление</span></div>
-        <div class="feature"><span class="dot">02</span><span>Числовые последовательности и логические связи</span></div>
-        <div class="feature"><span class="dot">03</span><span>Итоговый отчёт по выполненным заданиям</span></div>
-      </div>
-    </div>
-    <p class="notice">Это ранний прототип. Он не является стандартизированным IQ-тестом и пока не выдаёт показатель IQ. Для научно обоснованной оценки потребуются пилотирование, проверка надёжности и нормативная выборка.</p>
-    <button class="primary" onclick="showConsent()">Начать оценку <span aria-hidden="true">→</span></button>
-    <div class="foot">IQ LAB · Исследовательский прототип · Версия 0.1</div>
-  </main>
+<section id="intro" class="panel">
+  <div class="eyebrow">Лаборатория мышления</div>
+  <h1>Исследуй возможности своего мышления</h1>
+  <p>Серия логических и когнитивных заданий. Проверь, как ты находишь закономерности, анализируешь информацию и решаешь нестандартные задачи.</p>
 
-  <section id="consent" class="hidden">
-    <div class="eyebrow">ПЕРЕД НАЧАЛОМ</div><h2 style="font-size:27px;margin:0 0 10px">Подготовьтесь к тесту</h2>
-    <p class="lead">Для корректного прохождения выберите спокойное место и отключите отвлекающие уведомления.</p>
-    <div class="card">
-      <label class="field" for="age">Ваш возраст</label>
-      <input id="age" class="age" type="number" min="18" max="99" placeholder="Например, 24">
-      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:18px;color:#b9c9d8;font-size:12px;line-height:1.5"><input id="agree" type="checkbox" style="margin-top:2px;accent-color:#62d4e7"> Мне исполнилось 18 лет. Я понимаю, что это исследовательский прототип, а результат не является клиническим или стандартизированным IQ.</label>
-    </div>
-    <button class="primary" onclick="beginTest()">Перейти к заданиям →</button>
-    <button class="secondary" onclick="backIntro()">Назад</button>
-  </section>
+  <div class="grid">
+    <div class="metric"><b>36</b><small>заданий</small></div>
+    <div class="metric"><b>20 мин</b><small>на прохождение</small></div>
+    <div class="metric"><b>5</b><small>направлений</small></div>
+    <div class="metric"><b>18+</b><small>возраст</small></div>
+  </div>
 
-  <section id="testing" class="hidden">
-    <div class="progress-row"><span id="counter">ЗАДАНИЕ 1 ИЗ 12</span><span class="timer" id="timer">12:00</span></div>
-    <div class="progress"><div class="bar" id="bar"></div></div>
-    <div class="q-meta"><span id="category">ЛОГИЧЕСКОЕ МЫШЛЕНИЕ</span><span class="pill">ОДИН ВАРИАНТ</span></div>
-    <h2 class="question" id="question"></h2>
-    <div class="answers" id="answers"></div>
-    <button class="primary" id="next" style="margin-top:20px" onclick="nextQuestion()" disabled>Следующее задание →</button>
-    <div class="foot">Не используйте калькулятор и стороннюю помощь. Если не знаете ответ — выберите наиболее вероятный вариант.</div>
-  </section>
+  <label for="age">Твой возраст</label>
+  <input id="age" type="number" min="18" max="99" placeholder="Например, 22">
 
-  <section id="result" class="hidden">
-    <div class="eyebrow">СЕССИЯ ЗАВЕРШЕНА</div><h2 style="font-size:28px;margin:0 0 10px">Ваш результат</h2>
-    <div class="card">
-      <div class="result-score" id="score">0/12</div><div class="result-sub">правильных ответов в прототипе</div>
-      <div class="result-line"></div>
-      <div style="display:flex;justify-content:space-between;color:#b8c9d8;font-size:13px"><span>Время прохождения</span><b id="elapsed">—</b></div>
-      <div style="display:flex;justify-content:space-between;color:#b8c9d8;font-size:13px;margin-top:12px"><span>Возрастная группа</span><b id="ageResult">—</b></div>
-    </div>
-    <p class="notice">Этот балл нельзя переводить в IQ или процентиль: задания ещё не прошли психометрическую проверку, а нормативные данные отсутствуют. На этом этапе результат нужен для отладки заданий и интерфейса.</p>
-    <button class="primary" onclick="location.reload()">Пройти демо ещё раз</button>
-  </section>
+  <label class="consent">
+    <input id="consent" type="checkbox">
+    Я понимаю, что это экспериментальная оценка, а не стандартизированный тест IQ.
+  </label>
+
+  <button class="primary" id="start">Начать оценку →</button>
+  <div class="note">Проходи тест самостоятельно, без калькулятора и подсказок.</div>
+</section>
+
+<section id="test" class="panel hidden">
+  <div class="progressrow">
+    <span id="counter">Задание 1 из 36</span>
+    <span id="pct">0%</span>
+  </div>
+  <div class="track"><div class="fill" id="progress"></div></div>
+  <div class="qmeta">
+    <span class="pill" id="category">Логика</span>
+    <span class="timer" id="timer">20:00</span>
+  </div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div class="actions">
+    <button class="secondary" id="back">Назад</button>
+    <button class="primary" id="next" disabled>Далее</button>
+  </div>
+</section>
+
+<section id="result" class="panel hidden">
+  <div class="eyebrow">Отчёт завершён</div>
+  <h1>Твой профиль мышления</h1>
+  <div class="resultnum" id="index">—</div>
+  <b>Экспериментальный индекс IQ LAB</b>
+  <p id="summary"></p>
+
+  <div class="grid">
+    <div class="metric"><b id="correct">—</b><small>верных ответов</small></div>
+    <div class="metric"><b id="percent">—</b><small>точность</small></div>
+    <div class="metric"><b id="elapsed">—</b><small>время</small></div>
+    <div class="metric"><b id="ageout">—</b><small>возраст</small></div>
+  </div>
+
+  <h2>Когнитивный профиль</h2>
+  <div id="bars"></div>
+  <div class="profile" id="historical"></div>
+
+  <div class="disclaimer">
+    Индекс IQ LAB является экспериментальной внутренней шкалой.
+    Он не является стандартизированным IQ и не сравним с результатами
+    профессиональных психометрических тестов. Историческая ассоциация
+    отражает только тематику мышления, а не равенство способностей.
+  </div>
+  <button class="primary" id="restart">Пройти заново</button>
+</section>
+
+<div class="footer">IQ LAB · EXPERIMENTAL COGNITIVE PROFILE</div>
 </div>
+
 <script>
 const questions = [
- {c:"ЧИСЛОВЫЕ ЗАКОНОМЕРНОСТИ",q:"Какое число должно быть следующим? 2, 6, 12, 20, 30, …",a:["36","40","42","44"],k:2},
- {c:"ЛОГИЧЕСКИЕ СВЯЗИ",q:"Все лиры — музыкальные инструменты. Некоторые музыкальные инструменты сделаны из дерева. Какой вывод обязательно верен?",a:["Все лиры сделаны из дерева","Некоторые лиры сделаны из дерева","Ни одна лира не сделана из дерева","Ни один из перечисленных выводов не обязателен"],k:3},
- {c:"ЧИСЛОВЫЕ ЗАКОНОМЕРНОСТИ",q:"Какое число пропущено? 81, 27, 9, 3, …",a:["0","1","2","−3"],k:1},
- {c:"АБСТРАКТНОЕ МЫШЛЕНИЕ",q:"Найдите лишнее слово.",a:["Квадрат","Треугольник","Круг","Куб"],k:3},
- {c:"ЧИСЛОВЫЕ ЗАКОНОМЕРНОСТИ",q:"Продолжите последовательность: 5, 9, 17, 33, 65, …",a:["97"," המק","129","130"],k:2},
- {c:"ЛОГИЧЕСКИЕ СВЯЗИ",q:"Антон выше Бориса. Борис выше Виктора. Кто самый низкий?",a:["Антон","Борис","Виктор","Определить нельзя"],k:2},
- {c:"ЧИСЛОВЫЕ ЗАКОНОМЕРНОСТИ",q:"Какое число должно быть следующим? 1, 4, 9, 16, 25, …",a:["30","32","36","49"],k:2},
- {c:"ЛОГИЧЕСКИЕ СВЯЗИ",q:"Если сегодня среда, какой день недели будет через 10 дней?",a:["Пятница","Суббота","Воскресенье","Понедельник"],k:1},
- {c:"ЧИСЛОВЫЕ ЗАКОНОМЕРНОСТИ",q:"Найдите пропущенное число: 3, 8, 15, 24, 35, …",a:["42","46","48","50"],k:2},
- {c:"АБСТРАКТНОЕ МЫШЛЕНИЕ",q:"Какое отношение такое же, как «птица — гнездо»?",a:["Пчела — улей","Рыба — вода","Лошадь — трава","Кошка — миска"],k:0},
- {c:"ЛОГИЧЕСКИЕ СВЯЗИ",q:"В семье у девочки столько же братьев, сколько сестёр. У её брата сестёр вдвое больше, чем братьев. Сколько всего детей в семье?",a:["5","6","7","8"],k:2},
- {c:"ЧИСЛОВЫЕ ЗАКОНОМЕРНОСТИ",q:"Продолжите ряд: 100,  lim, 64, 49, 36, …",a:["25","24","20","16"],k:0}
+["Числовое мышление","Какое число следующее?\n2, 6, 12, 20, 30, ?",["36","40","42","44"],2],
+["Логика","Все норы — ларки. Ни один ларк не является мевом. Что верно?",["Некоторые норы — мевы","Ни одна нора не является мевом","Все мевы — норы","Нельзя определить"],1],
+["Закономерности","Продолжи ряд:\nA, C, F, J, O, ?",["S","T","U","V"],2],
+["Вербальное мышление","Книга относится к чтению так же, как вилка относится к…",["Кухне","Приёму пищи","Прибору","Столу"],1],
+["Пространственное мышление","Куб покрасили со всех сторон и разделили на 27 одинаковых кубиков. Сколько имеют ровно две окрашенные грани?",["8","12","16","20"],1],
+["Числовое мышление","Продолжи ряд:\n3, 9, 27, 81, ?",["162","189","243","324"],2],
+["Логика","Некоторые музыканты — математики. Все математики внимательны. Что следует?",["Все музыканты внимательны","Некоторые музыканты внимательны","Ни один музыкант не внимателен","Все внимательные — математики"],1],
+["Закономерности","Какой элемент лишний?",["Квадрат","Треугольник","Куб","Пятиугольник"],2],
+["Вербальное мышление","Противоположность слову «скупой»:",["Щедрый","Бережливый","Расчётливый","Сдержанный"],0],
+["Пространственное мышление","Стрелку ↑ повернули на 135° по часовой стрелке. Куда она направлена?",["↗","↘","↙","←"],1],
+["Числовое мышление","Сколько составляет 15% от 240?",["24","30","36","42"],2],
+["Логика","У Анны больше книг, чем у Бориса. У Бориса больше, чем у Веры. У кого меньше всего?",["Анны","Бориса","Веры","Нельзя определить"],2],
+["Закономерности","Продолжи ряд:\n1, 1, 2, 3, 5, 8, ?",["11","12","13","15"],2],
+["Вербальное мышление","Архипелаг относится к островам так же, как созвездие к…",["Планетам","Звёздам","Галактикам","Кометам"],1],
+["Пространственное мышление","Лист бумаги сложили пополам один раз. Сколько слоёв в месте сгиба?",["1","2","3","4"],1],
+["Числовое мышление","Если x + 7 = 3x − 5, чему равно x?",["4","5","6","7"],2],
+["Логика","Есть три выключателя и одна лампа в соседней комнате. Войти к лампе можно один раз. Как определить нужный выключатель?",["Включить все три","Включить первый, подождать, выключить; второй оставить включённым и проверить свет и тепло лампы","Переключать наугад","Это невозможно"],1],
+["Закономерности","Продолжи ряд:\nAZ, BY, CX, DW, ?",["EV","FU","EW","FV"],0],
+["Вербальное мышление","Ближайшее по смыслу слово к «лаконичный»:",["Точный","Краткий","Сложный","Красноречивый"],1],
+["Пространственное мышление","Сколько квадратов любого размера в сетке 2×2?",["4","5","6","8"],1],
+["Числовое мышление","После скидки 20% товар стоит 800 рублей. Какова исходная цена?",["900","960","1000","1200"],2],
+["Логика","Если сегодня не понедельник, библиотека открыта. Сегодня библиотека закрыта. Что следует?",["Сегодня понедельник","Сегодня воскресенье","Библиотека закрыта по празднику","Ничего"],0],
+["Закономерности","Продолжи ряд:\n4, 7, 13, 25, 49, ?",["81","89","97","99"],2],
+["Вербальное мышление","Перо относится к птице так же, как чешуя относится к…",["Рыбе","Воде","Плавнику","Рептилии"],0],
+["Пространственное мышление","У куба две противоположные грани красные, остальные четыре синие. Сколько пар соседних граней имеют разные цвета?",["4","6","8","12"],2],
+["Числовое мышление","Реши: 2x² = 50. Положительное значение x:",["4","5","10","25"],1],
+["Логика","Пять станков делают пять деталей за пять минут. За сколько минут 100 станков сделают 100 деталей?",["5","20","100","500"],0],
+["Закономерности","Какое число лишнее?",["16","25","36","48"],3],
+["Вербальное мышление","Причина относится к следствию так же, как вопрос относится к…",["Слову","Ответу","Разговору","Знанию"],1],
+["Пространственное мышление","На часах 3:15. Какой меньший угол между стрелками?",["0°","7,5°","15°","30°"],1],
+["Числовое мышление","Продолжи ряд:\n2, 5, 11, 23, 47, ?",["89","94","95","96"],2],
+["Логика","Все исследователи любознательны. Некоторые любознательные люди терпеливы. Какой вывод гарантирован?",["Все исследователи терпеливы","Некоторые исследователи терпеливы","Ни один исследователь не терпелив","Ни один из перечисленных выводов не гарантирован"],3],
+["Закономерности","Продолжи ряд:\n100, 96, 88, 76, 60, ?",["44","42","40","36"],2],
+["Вербальное мышление","Компас относится к направлению так же, как термометр к…",["Погоде","Температуре","Времени","Давлению"],1],
+["Пространственное мышление","Куб 4×4×4 покрасили снаружи и разделили на маленькие кубики. Сколько внутренних кубиков не имеют окрашенных граней?",["4","8","16","27"],1],
+["Числовое мышление","Среднее пяти чисел равно 18. Сумма четырёх равна 67. Найди пятое число.",["21","23","25","27"],1]
 ];
-/* Fix typographic placeholders in two draft items */
-questions[4].a[1]="113";
-questions[11].q="Продолжите ряд: 100, 81, 64, 49, 36, …";
-let idx=0, selected=null, answers=[], startedAt=0, timerId=null, seconds=720, userAge=0;
-function show(id){["intro","consent","testing","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
-function showConsent(){show("consent")}
-function backIntro(){show("intro")}
-function beginTest(){
- const age=Number(document.getElementById("age").value);
- if(!age||age<18||age>99){alert("Введите возраст от 18 до 99 лет.");return}
- if(!document.getElementById("agree").checked){alert("Подтвердите, что ознакомились с условиями.");return}
- userAge=age;idx=0;answers=[];seconds=720;startedAt=Date.now();show("testing");renderQuestion();timerId=setInterval(tick,1000)
+
+const categories = [
+  "Числовое мышление",
+  "Логика",
+  "Закономерности",
+  "Вербальное мышление",
+  "Пространственное мышление"
+];
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
 }
-function tick(){seconds--;let m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");let el=document.getElementById("timer");el.textContent=m+":"+s;el.classList.toggle("warn",seconds<=60);if(seconds<=0)finish()}
-function renderQuestion(){
- selected=null;let q=questions[idx];document.getElementById("counter").textContent=`ЗАДАНИЕ ${idx+1} ИЗ ${questions.length}`;document.getElementById("bar").style.width=(idx/questions.length*100)+"%";document.getElementById("category").textContent=q.c;document.getElementById("question").textContent=q.q;document.getElementById("next").disabled=true;document.getElementById("next").textContent=idx===questions.length-1?"Завершить →":"Следующее задание →";
- const root=document.getElementById("answers");root.innerHTML="";q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span></span>`;b.querySelector("span:last-child").textContent=v;b.onclick=()=>{selected=i;root.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("next").disabled=false};root.appendChild(b)})
+
+const answersGiven = new Array(questions.length).fill(null);
+
+let currentQuestion = 0;
+let secondsLeft = 20 * 60;
+let timerInterval = null;
+let startedAt = null;
+let finished = false;
+
+const $ = (id) => document.getElementById(id);
+
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
-function nextQuestion(){if(selected===null)return;answers[idx]=selected;idx++;if(idx>=questions.length)finish();else renderQuestion()}
-function finish(){if(timerId)clearInterval(timerId);let correct=answers.reduce((n,a,i)=>n+(a===questions[i].k?1:0),0);let elapsed=Math.round((Date.now()-startedAt)/1000);document.getElementById("score").textContent=correct+"/"+questions.length;document.getElementById("elapsed").textContent=Math.floor(elapsed/60)+" мин "+(elapsed%60)+" сек";document.getElementById("ageResult").textContent=userAge+" лет";document.getElementById("bar").style.width="100%";show("result")}
+
+function startTest() {
+  const age = Number($("age").value);
+
+  if (!Number.isInteger(age) || age < 18 || age > 99) {
+    alert("Укажи возраст от 18 до 99 лет");
+    return;
+  }
+
+  if (!$("consent").checked) {
+    alert("Подтверди согласие перед началом теста");
+    return;
+  }
+
+  answersGiven.fill(null);
+  currentQuestion = 0;
+  secondsLeft = 20 * 60;
+  finished = false;
+  startedAt = Date.now();
+
+  $("intro").classList.add("hidden");
+  $("test").classList.remove("hidden");
+  $("result").classList.add("hidden");
+
+  renderQuestion();
+  updateTimer();
+
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimer();
+
+    if (secondsLeft <= 0) {
+      finishTest();
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  $("timer").textContent = formatTime(secondsLeft);
+}
+
+function renderQuestion() {
+  const item = questions[currentQuestion];
+
+  $("counter").textContent =
+    `ВОПРОС ${currentQuestion + 1} ИЗ ${questions.length}`;
+
+  $("pct").textContent =
+    `${Math.round(((currentQuestion + 1) / questions.length) * 100)}%`;
+
+  $("progress").style.width =
+    `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+  $("category").textContent = item[0];
+  $("question").textContent = item[1];
+
+  const answersBox = $("answers");
+  answersBox.replaceChildren();
+
+  item[2].forEach((option, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer";
+
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = ["A","B","C","D"][index];
+
+    const text = document.createElement("span");
+    text.textContent = option;
+
+    button.append(letter, text);
+
+    if (answersGiven[currentQuestion] === index) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", () => {
+      if (finished) return;
+      answersGiven[currentQuestion] = index;
+      renderQuestion();
+    });
+
+    answersBox.appendChild(button);
+  });
+
+  $("back").classList.toggle("hidden", currentQuestion === 0);
+
+  $("next").textContent =
+    currentQuestion === questions.length - 1
+      ? "Завершить тест"
+      : "Следующий вопрос";
+
+  $("next").disabled =
+    answersGiven[currentQuestion] === null;
+}
+
+function nextQuestion() {
+  if (answersGiven[currentQuestion] === null) {
+    alert("Выбери один из вариантов ответа");
+    return;
+  }
+
+  if (currentQuestion === questions.length - 1) {
+    finishTest();
+    return;
+  }
+
+  currentQuestion++;
+  renderQuestion();
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function finishTest() {
+  if (finished) return;
+
+  finished = true;
+  clearInterval(timerInterval);
+
+  const elapsedSeconds = Math.min(
+    20 * 60,
+    Math.floor((Date.now() - startedAt) / 1000)
+  );
+
+  const correct = questions.reduce((total, item, index) => {
+    return total + (answersGiven[index] === item[3] ? 1 : 0);
+  }, 0);
+
+  const percentage = Math.round(
+    (correct / questions.length) * 100
+  );
+
+  const experimentalIndex = 70 + Math.round(
+    (correct / questions.length) * 60
+  );
+
+  const age = Number($("age").value);
+  const domainResults = {};
+
+  categories.forEach(category => {
+    domainResults[category] = {
+      correct: 0,
+      total: 0
+    };
+  });
+
+  questions.forEach((item, index) => {
+    const category = item[0];
+    domainResults[category].total++;
+
+    if (answersGiven[index] === item[3]) {
+      domainResults[category].correct++;
+    }
+  });
+
+  const strongestCategory = Object.entries(domainResults)
+    .sort((a, b) => {
+      const scoreA = a[1].correct / Math.max(1, a[1].total);
+      const scoreB = b[1].correct / Math.max(1, b[1].total);
+      return scoreB - scoreA;
+    })[0];
+
+  const profiles = {
+    "Числовое мышление": {
+      name: "Софья Ковалевская",
+      description: "Математическое мышление и работа с числами"
+    },
+    "Логика": {
+      name: "Алан Тьюринг",
+      description: "Логические задачи и последовательные рассуждения"
+    },
+    "Закономерности": {
+      name: "Мориц Эшер",
+      description: "Поиск закономерностей и необычных структур"
+    },
+    "Вербальное мышление": {
+      name: "Лев Толстой",
+      description: "Работа со словами, смыслами и текстами"
+    },
+    "Пространственное мышление": {
+      name: "Леонардо да Винчи",
+      description: "Пространственные образы и визуальное представление"
+    }
+  };
+
+  const profile = profiles[strongestCategory[0]];
+
+  $("test").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  $("index").textContent = experimentalIndex;
+
+  $("summary").textContent =
+    percentage >= 80
+      ? "Высокий результат в рамках этого теста"
+      : percentage >= 60
+        ? "Уверенный результат в рамках этого теста"
+        : percentage >= 40
+          ? "Средний результат в рамках этого теста"
+          : "Есть пространство для развития";
+
+  $("correct").textContent =
+    `${correct} из ${questions.length}`;
+
+  $("percent").textContent = `${percentage}%`;
+  $("elapsed").textContent = formatTime(elapsedSeconds);
+  $("ageout").textContent = `${age} лет`;
+
+  $("historical").textContent =
+    `Тематическая ассоциация: ${profile.name}. ${profile.description}. Это не сравнение IQ или способностей с исторической личностью.`;
+
+  const bars = $("bars");
+  bars.replaceChildren();
+
+  Object.entries(domainResults).forEach(([name, result]) => {
+    const percent = Math.round(
+      (result.correct / Math.max(1, result.total)) * 100
+    );
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "domain-result";
+
+    const heading = document.createElement("div");
+    heading.className = "domain-heading";
+
+    const label = document.createElement("span");
+    label.textContent = name;
+
+    const value = document.createElement("span");
+    value.textContent =
+      `${result.correct}/${result.total} · ${percent}%`;
+
+    heading.append(label, value);
+
+    const track = document.createElement("div");
+    track.className = "domain-track";
+
+    const fill = document.createElement("div");
+    fill.className = "domain-fill";
+    fill.style.width = `${percent}%`;
+
+    track.appendChild(fill);
+    wrapper.append(heading, track);
+    bars.appendChild(wrapper);
+  });
+
+  const resultData = {
+    age,
+    correct,
+    total: questions.length,
+    percentage,
+    experimentalIndex,
+    elapsedSeconds,
+    domainResults,
+    completedAt: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem(
+      "iq_lab_last_result",
+      JSON.stringify(resultData)
+    );
+  } catch (error) {
+    console.warn("Не удалось сохранить результат", error);
+  }
+
+  if (tg?.HapticFeedback) {
+    tg.HapticFeedback.notificationOccurred("success");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function restartTest() {
+  clearInterval(timerInterval);
+
+  answersGiven.fill(null);
+  currentQuestion = 0;
+  secondsLeft = 20 * 60;
+  finished = false;
+  startedAt = null;
+
+  $("result").classList.add("hidden");
+  $("test").classList.add("hidden");
+  $("intro").classList.remove("hidden");
+
+  $("age").value = "";
+  $("consent").checked = false;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+$("start").addEventListener("click", startTest);
+$("next").addEventListener("click", nextQuestion);
+$("back").addEventListener("click", previousQuestion);
+$("restart").addEventListener("click", restartTest);
 </script>
-</body></html>
+</body>
+</html>
